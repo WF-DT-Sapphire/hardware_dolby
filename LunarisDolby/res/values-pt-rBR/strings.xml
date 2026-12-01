@@ -54,7 +54,7 @@
     <string name="dolby_profile_music">Música</string>
     <string name="dolby_profile_game">Jogos</string>
     <string name="dolby_profile_work">Trabalho</string>
-    <string name="dolby_profile_casual">Casual</string>
+    <string name="dolby_profile_casual">Descontraído</string>
     <string name="dolby_profile_mood">Humor</string>
 
     <!-- Dolby equalizer presets -->
@@ -166,4 +166,20 @@
     <string name="batch_export">Exportação em lote</string>
     <string name="batch_export_description">Exportar todas as %1$s predefinições personalizadas para um único arquivo?</string>
     <string name="export_all">Exportar tudo</string>
+
+    <!-- Per-app / per-device memory conflicts -->
+    <string name="app_profile_conflict_summary">⚠ Desativado enquanto os perfis por app estão ativos — eles entram em conflito</string>
+    <string name="app_profile_conflict_toast">Memória por dispositivo desativada — incompatível com perfis por app</string>
+    <string name="device_state_memory_conflict_summary">⚠ Desativado enquanto a memória por dispositivo está ativa — elas entram em conflito</string>
+    <string name="device_state_memory_conflict_toast">Perfis por app desativados — incompatíveis com a memória por dispositivo</string>
+
+    <!-- Per-device audio memory -->
+    <string name="device_state_memory_section_title">Memória do dispositivo de áudio</string>
+    <string name="device_state_memory_summary">Lembrar as configurações do Dolby para cada dispositivo de áudio (fones, alto-falantes, Bluetooth)</string>
+    <string name="device_state_memory_title">Memória de áudio por dispositivo</string>
+
+    <!-- Mid enhancer -->
+    <string name="dolby_mid_enhancer">Realçador de médios</string>
+    <string name="dolby_mid_enhancer_summary">Realça sons de frequência média para vozes e instrumentos mais nítidos</string>
+    <string name="dolby_mid_level">Nível de médios</string>
 </resources>
