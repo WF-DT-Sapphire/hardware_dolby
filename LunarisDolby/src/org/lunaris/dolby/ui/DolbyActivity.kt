@@ -29,13 +29,13 @@ class DolbyActivity : ComponentActivity() {
 
     private val dolbyViewModel: DolbyViewModel by viewModels()
     private val equalizerViewModel: EqualizerViewModel by viewModels()
-    
+
     private val audioManager by lazy { getSystemService(AudioManager::class.java) }
     private val handler = Handler(Looper.getMainLooper())
-    
+
     private var isAudioCallbackRegistered = false
     private var isActivityActive = false
-    
+
     private val audioDeviceCallback = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(addedDevices: Array<AudioDeviceInfo>) {
             if (isActivityActive) {
@@ -55,14 +55,14 @@ class DolbyActivity : ComponentActivity() {
             }
         }
     }
-    
+
     private val lifecycleObserver = object : DefaultLifecycleObserver {
-        
+
         override fun onCreate(owner: LifecycleOwner) {
             super.onCreate(owner)
             DolbyConstants.dlog(TAG, "Lifecycle: onCreate")
         }
-        
+
         override fun onStart(owner: LifecycleOwner) {
             super.onStart(owner)
             DolbyConstants.dlog(TAG, "Lifecycle: onStart")
@@ -70,18 +70,18 @@ class DolbyActivity : ComponentActivity() {
             registerAudioCallback()
             dolbyViewModel.loadSettings()
         }
-        
+
         override fun onResume(owner: LifecycleOwner) {
             super.onResume(owner)
             DolbyConstants.dlog(TAG, "Lifecycle: onResume")
             dolbyViewModel.updateSpeakerState()
         }
-        
+
         override fun onPause(owner: LifecycleOwner) {
             super.onPause(owner)
             DolbyConstants.dlog(TAG, "Lifecycle: onPause")
         }
-        
+
         override fun onStop(owner: LifecycleOwner) {
             super.onStop(owner)
             DolbyConstants.dlog(TAG, "Lifecycle: onStop")
@@ -90,7 +90,7 @@ class DolbyActivity : ComponentActivity() {
                 unregisterAudioCallback()
             }
         }
-        
+
         override fun onDestroy(owner: LifecycleOwner) {
             super.onDestroy(owner)
             DolbyConstants.dlog(TAG, "Lifecycle: onDestroy")
@@ -102,12 +102,13 @@ class DolbyActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         DolbyConstants.dlog(TAG, "Activity onCreate")
         lifecycle.addObserver(lifecycleObserver)
-        
+
         setContent {
             DolbyTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.surface
+                    color = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     DolbyNavHost(
                         dolbyViewModel = dolbyViewModel,
@@ -117,7 +118,7 @@ class DolbyActivity : ComponentActivity() {
             }
         }
     }
-    
+
     private fun registerAudioCallback() {
         if (!isAudioCallbackRegistered) {
             try {
@@ -129,7 +130,7 @@ class DolbyActivity : ComponentActivity() {
             }
         }
     }
-    
+
     private fun unregisterAudioCallback() {
         if (isAudioCallbackRegistered) {
             try {
@@ -141,7 +142,7 @@ class DolbyActivity : ComponentActivity() {
             }
         }
     }
-    
+
     private fun cleanupResources() {
         try {
             unregisterAudioCallback()
@@ -152,12 +153,12 @@ class DolbyActivity : ComponentActivity() {
             DolbyConstants.dlog(TAG, "Error during cleanup: ${e.message}")
         }
     }
-    
+
     override fun onDestroy() {
         DolbyConstants.dlog(TAG, "Activity onDestroy")
         super.onDestroy()
     }
-    
+
     companion object {
         private const val TAG = "DolbyActivity"
     }
