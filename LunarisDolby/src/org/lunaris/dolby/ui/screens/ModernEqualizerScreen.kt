@@ -1334,7 +1334,8 @@ private fun BandModeTile(
                     MaterialTheme.typography.labelSmall
                 },
                 textAlign = TextAlign.Center,
-                maxLines = 1
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -1555,7 +1556,8 @@ fun ModernPresetSelector(
                                 } else {
                                     MaterialTheme.typography.labelLarge
                                 },
-                                maxLines = 1
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
