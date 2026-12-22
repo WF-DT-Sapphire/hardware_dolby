@@ -547,6 +547,7 @@ fun DolbyMainCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         AnimatedContent(
+                            modifier = Modifier.weight(1f, fill = false),
                             targetState = statusText ?: stringResource(
                                 if (enabled) R.string.dolby_on else R.string.dolby_off
                             ),
@@ -563,7 +564,9 @@ fun DolbyMainCard(
                                     contentColor
                                 } else {
                                     MaterialTheme.colorScheme.onSurfaceVariant
-                                }
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                         if (outputDeviceText != null && outputDeviceIcon != null) {
@@ -593,7 +596,8 @@ fun DolbyMainCard(
                                     Text(
                                         text = outputDeviceText,
                                         style = MaterialTheme.typography.labelSmallEmphasized,
-                                        maxLines = 1
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
