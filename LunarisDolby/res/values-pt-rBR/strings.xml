@@ -5,8 +5,16 @@
 -->
 <resources>
 
+    <!-- Expressive UI -->
+    <string name="dolby_credits">Créditos</string>
+    <string name="dolby_more_options">Mais opções</string>
+    <string name="dolby_save_preset">Salvar predefinição</string>
+    <string name="dolby_equalizer_summary">Modele seu som, frequência por frequência</string>
+    <string name="dolby_advanced_summary">Ajuste os detalhes da sua experiência auditiva</string>
+
     <!-- Dolby Atmos -->
     <string name="dolby_title">Dolby Atmos</string>
+    <string name="dolby_summary">Experimente áudio imersivo</string>
     <string name="dolby_enable">Usar Dolby Atmos</string>
     <string name="dolby_profile_title">Escolha um perfil</string>
     <string name="dolby_preset">Equalizador</string>
@@ -50,6 +58,7 @@
 
     <!-- Dolby profiles -->
     <string name="dolby_profile_dynamic">Dinâmico</string>
+    <string name="dolby_profile_dynamic_summary">Adapta-se automaticamente ao seu áudio</string>
     <string name="dolby_profile_video">Filme/Vídeo</string>
     <string name="dolby_profile_music">Música</string>
     <string name="dolby_profile_game">Jogos</string>
@@ -101,12 +110,25 @@
     <string name="locked">Bloqueado</string>
     <string name="band_configuration">Configuração de banda</string>
     <string name="choose_equalizer_precision">Escolha a precisão do equalizador: mais bandas = controle mais fino</string>
+    <string name="band_tuner">Ajuste de bandas</string>
+    <string name="band_tuner_desc">Percorra as bandas e ajuste o ganho em incrementos de 0,1 dB</string>
+    <string name="band_tuner_position">Banda %1$d de %2$d</string>
+    <string name="band_tuner_label">Banda %1$d · %2$s</string>
+    <string name="band_tuner_previous">Banda anterior</string>
+    <string name="band_tuner_next">Próxima banda</string>
+    <string name="band_tuner_decrement">−0,1 dB</string>
+    <string name="band_tuner_reset">0 dB</string>
+    <string name="band_tuner_increment">+0,1 dB</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Equalizador inteligente</string>
     <string name="dolby_balanced">Equilibrado</string>
     <string name="dolby_warm">Quente</string>
     <string name="dolby_detailed">Detalhado</string>
+    <string name="dolby_ieq_off_summary">Use o perfil atual sem o equalizador inteligente.</string>
+    <string name="dolby_ieq_detailed_summary">Realce detalhes sutis e a clareza.</string>
+    <string name="dolby_ieq_balanced_summary">Mantenha graves, médios e agudos em equilíbrio.</string>
+    <string name="dolby_ieq_warm_summary">Dê ao seu som um caráter mais suave e quente.</string>
 
     <!-- Per-App Audio Profiles -->
     <string name="app_profiles_title">Perfis de áudio por app</string>
@@ -167,19 +189,54 @@
     <string name="batch_export_description">Exportar todas as %1$s predefinições personalizadas para um único arquivo?</string>
     <string name="export_all">Exportar tudo</string>
 
-    <!-- Per-app / per-device memory conflicts -->
-    <string name="app_profile_conflict_summary">⚠ Desativado enquanto os perfis por app estão ativos — eles entram em conflito</string>
-    <string name="app_profile_conflict_toast">Memória por dispositivo desativada — incompatível com perfis por app</string>
-    <string name="device_state_memory_conflict_summary">⚠ Desativado enquanto a memória por dispositivo está ativa — elas entram em conflito</string>
-    <string name="device_state_memory_conflict_toast">Perfis por app desativados — incompatíveis com a memória por dispositivo</string>
-
-    <!-- Per-device audio memory -->
-    <string name="device_state_memory_section_title">Memória do dispositivo de áudio</string>
-    <string name="device_state_memory_summary">Lembrar as configurações do Dolby para cada dispositivo de áudio (fones, alto-falantes, Bluetooth)</string>
-    <string name="device_state_memory_title">Memória de áudio por dispositivo</string>
-
-    <!-- Mid enhancer -->
+    <!-- Dolby mid enhancer -->
     <string name="dolby_mid_enhancer">Realçador de médios</string>
-    <string name="dolby_mid_enhancer_summary">Realça sons de frequência média para vozes e instrumentos mais nítidos</string>
     <string name="dolby_mid_level">Nível de médios</string>
+    <string name="dolby_mid_enhancer_summary">Realça sons de frequência média para vozes e instrumentos mais nítidos</string>
+
+    <!-- Per-device state memory -->
+    <string name="device_state_memory_title">Memória de áudio por dispositivo</string>
+    <string name="device_state_memory_summary">Lembrar as configurações do Dolby para cada dispositivo de áudio (fones, alto-falantes, Bluetooth)</string>
+    <string name="device_state_memory_conflict_toast">Perfis por app desativados — incompatíveis com a memória por dispositivo</string>
+    <string name="device_state_memory_conflict_summary">⚠ Desativado enquanto a memória por dispositivo está ativa — elas entram em conflito</string>
+    <string name="app_profile_conflict_toast">Memória por dispositivo desativada — incompatível com perfis por app</string>
+    <string name="app_profile_conflict_summary">⚠ Desativado enquanto os perfis por app estão ativos — eles entram em conflito</string>
+    <string name="device_state_memory_section_title">Memória do dispositivo de áudio</string>
+
+    <!-- AutoEQ Profile -->
+    <string name="dolby_autoeq_title">Aplicar perfil AutoEQ</string>
+    <string name="dolby_autoeq_applied">AutoEQ aplicado para %1$s</string>
+    <string name="dolby_autoeq_preset_name">AutoEQ: %1$s</string>
+    <string name="dolby_autoeq_search_hint">Pesquisar mais de 8.000 perfis...</string>
+    <string name="dolby_autoeq_currently_applied">Aplicado atualmente</string>
+    <string name="dolby_autoeq_clear">Limpar pesquisa</string>
+    <string name="dolby_autoeq_search">Pesquisar</string>
+    <string name="dolby_autoeq_active">Perfil ativo</string>
+    <string name="dolby_autoeq_selected">Perfil selecionado</string>
+    <string name="dolby_autoeq_no_results">Nenhum perfil de fone de ouvido correspondente encontrado</string>
+    <string name="dolby_autoeq_results_count">%1$d perfis</string>
+
+    <!-- Expressive UI Additions -->
+    <string name="dolby_output_speaker">Alto-falante</string>
+    <string name="dolby_output_headphones">Fones de ouvido</string>
+    <string name="dolby_disabled_title">Dolby Atmos está desligado</string>
+    <string name="dolby_disabled_advanced_summary">Ligue o Dolby Atmos para personalizar o ajuste de áudio, o nivelador de volume e o som espacial.</string>
+    <string name="dolby_enable_action">Ligar Dolby Atmos</string>
+    <string name="dolby_surround_virtualizer">Virtualizador surround</string>
+    <string name="dolby_back">Voltar</string>
+    <string name="dolby_refresh">Atualizar</string>
+    <string name="dolby_close">Fechar</string>
+    <string name="dolby_eq_view_curve">Curva</string>
+    <string name="dolby_eq_view_sliders">Deslizantes</string>
+    <string name="dolby_eq_readonly_title">Resposta de frequência (somente leitura)</string>
+    <string name="dolby_eq_drag_hint">Arraste os pontos para modelar o ganho (±15 dB)</string>
+    <string name="dolby_eq_readonly_hint">Mude o modo de banda ou escolha uma predefinição compatível para editar</string>
+    <string name="dolby_eq_switch_to_mode">Mudar para %1$s</string>
+    <string name="dolby_eq_bands_count">%1$d bandas</string>
+    <string name="app_profiles_filter_all">Todos (%1$d)</string>
+    <string name="app_profiles_filter_assigned">Atribuídos (%1$d)</string>
+    <string name="app_profiles_subtitle">Adapte automaticamente os perfis de áudio para cada app</string>
+    <string name="import_export_subtitle">Faça backup, compartilhe ou restaure predefinições de EQ personalizadas</string>
+    <string name="import_export_empty_title">Nenhuma predefinição personalizada ainda</string>
+    <string name="import_export_empty_desc">Salve uma curva de EQ no equalizador ou importe um arquivo de predefinição para gerenciá-la aqui.</string>
 </resources>
